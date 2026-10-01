@@ -34,3 +34,4 @@ ios/App/Pods/
 
 # Vercel
 .vercel
+*.tsbuildinfo
