@@ -26,6 +26,7 @@ const FILTERS: Array<{
   { label: 'Sariawan', labelEn: 'Sariawan', match: (r) => r.riskLevel === 'Sariawan' },
   { label: 'Kelainan Mulut', labelEn: 'Kelainan Mulut', match: (r) => r.riskLevel === 'KelainanMulut' },
   { label: 'Kanker Mulut', labelEn: 'Kanker Mulut', match: (r) => r.riskLevel === 'KankerMulut' },
+  { label: 'Tidak Pasti', labelEn: 'Inconclusive', match: (r) => r.riskLevel === 'Inconclusive' },
 ];
 
 function formatDate(iso: string): { date: string; time: string } {
@@ -40,6 +41,7 @@ const SHORT_NOTE: Record<RiskLevel, [string, string]> = {
   Sariawan: ['Umumnya jinak dan sembuh sendiri.', 'Umumnya jinak dan sembuh sendiri.'],
   KelainanMulut: ['Disarankan periksa ke dokter gigi.', 'Disarankan periksa ke dokter gigi.'],
   KankerMulut: ['Segera konsultasi ke spesialis.', 'Segera konsultasi ke spesialis.'],
+  Inconclusive: ['Foto ulang atau periksa ke dokter gigi.', 'Retake the photo or see a dentist.'],
 };
 
 const RISK_TITLE: Record<RiskLevel, [string, string]> = {
@@ -47,6 +49,7 @@ const RISK_TITLE: Record<RiskLevel, [string, string]> = {
   Sariawan: ['Diduga Sariawan', 'Diduga Sariawan'],
   KelainanMulut: ['Diduga Kelainan Mulut', 'Diduga Kelainan Mulut'],
   KankerMulut: ['Diduga Kanker Mulut', 'Diduga Kanker Mulut'],
+  Inconclusive: ['Hasil Tidak Pasti', 'Inconclusive'],
 };
 
 export function Riwayat() {

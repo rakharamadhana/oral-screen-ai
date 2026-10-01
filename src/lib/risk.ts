@@ -10,7 +10,15 @@
 
 import type { InferenceOutput } from './inference';
 
-export type RiskLevel = 'MulutNormal' | 'Sariawan' | 'KelainanMulut' | 'KankerMulut';
+export type RiskLevel = 'MulutNormal' | 'Sariawan' | 'KelainanMulut' | 'KankerMulut' | 'Inconclusive';
+
+/**
+ * Minimum top-class confidence for the app to commit to a class. Below this the
+ * result is "Inconclusive" (retake / see a dentist) rather than a guess -- it is
+ * never downgraded to Normal, since low confidence often means an atypical
+ * lesion or a poor photo.
+ */
+export const MIN_CONFIDENCE = 0.9;
 
 /** Maps a raw model class name (from model_config.json) to an app-level RiskLevel. */
 const CLASS_NAME_TO_LEVEL: Record<string, RiskLevel> = {
@@ -95,6 +103,17 @@ const COPY: Record<RiskLevel, Omit<RiskResult, 'level' | 'probability'>> = {
     adviceEn:
       'The image shows features that should be examined URGENTLY by a specialist in oral medicine. This result is early detection, not a final diagnosis.',
   },
+  Inconclusive: {
+    color: '#5f6368',
+    suspectCategory: 'HASIL TIDAK PASTI',
+    suspectCategoryEn: 'INCONCLUSIVE RESULT',
+    label: 'Hasil Tidak Pasti',
+    labelEn: 'Inconclusive',
+    advice:
+      'AI tidak cukup yakin untuk menentukan kondisi dari foto ini. Ini bukan berarti mulut Anda normal. Coba ambil ulang foto dengan pencahayaan lebih baik dan fokus jelas, atau periksakan ke dokter gigi.',
+    adviceEn:
+      'The AI is not confident enough to determine a condition from this photo. This does not mean your mouth is normal. Try retaking the photo with better lighting and sharper focus, or see a dentist.',
+  },
 };
 
 /** Builds a RiskResult for an already-resolved level (e.g. a stored scan). */
@@ -104,8 +123,10 @@ export function riskResultForLevel(level: RiskLevel, probability = 0): RiskResul
 
 /** Builds a RiskResult straight from a fresh inference output. */
 export function classifyFromOutput(output: InferenceOutput): RiskResult {
-  const level = classNameToRiskLevel(output.predictedClassName);
-  return riskResultForLevel(level, output.probs[output.predictedIndex]);
+  const probability = output.probs[output.predictedIndex];
+  const level: RiskLevel =
+    probability < MIN_CONFIDENCE ? 'Inconclusive' : classNameToRiskLevel(output.predictedClassName);
+  return riskResultForLevel(level, probability);
 }
 
 export interface ReferralStatus {
@@ -125,6 +146,17 @@ export interface ReferralStatus {
  * analytics, DB) but read the same "no referral needed" on that screen.
  */
 export function referralStatus(level: RiskLevel): ReferralStatus {
+  if (level === 'Inconclusive') {
+    const c = COPY.Inconclusive;
+    return {
+      needsReferral: true,
+      color: c.color,
+      label: 'Hasil Tidak Pasti',
+      labelEn: 'Inconclusive',
+      advice: c.advice,
+      adviceEn: c.adviceEn,
+    };
+  }
   const needsReferral = level === 'KelainanMulut' || level === 'KankerMulut';
   return needsReferral
     ? {
@@ -160,5 +192,7 @@ export function riskChipClasses(level: RiskLevel): string {
       return 'bg-tertiary-container text-on-tertiary-container';
     case 'MulutNormal':
       return 'bg-tertiary-fixed/40 text-tertiary';
+    case 'Inconclusive':
+      return 'bg-surface-container-high text-on-surface-variant';
   }
 }

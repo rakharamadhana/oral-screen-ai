@@ -1,4 +1,4 @@
-import { CheckCircle2, AlertTriangle, AlertCircle, ShieldAlert } from 'lucide-react';
+import { CheckCircle2, AlertTriangle, AlertCircle, ShieldAlert, HelpCircle } from 'lucide-react';
 import type { RiskLevel } from '../../lib/risk';
 import { riskChipClasses } from '../../lib/risk';
 
@@ -7,6 +7,7 @@ const ICON = {
   Sariawan: AlertCircle,
   KelainanMulut: AlertTriangle,
   KankerMulut: ShieldAlert,
+  Inconclusive: HelpCircle,
 } as const;
 
 const COLOR: Record<RiskLevel, string> = {
@@ -14,6 +15,7 @@ const COLOR: Record<RiskLevel, string> = {
   Sariawan: '#f9a825',
   KelainanMulut: '#ef6c00',
   KankerMulut: '#ba1a1a',
+  Inconclusive: '#5f6368',
 };
 
 const DOT: Record<RiskLevel, string> = {
@@ -21,6 +23,7 @@ const DOT: Record<RiskLevel, string> = {
   Sariawan: 'bg-tertiary-container',
   KelainanMulut: 'bg-secondary',
   KankerMulut: 'bg-error',
+  Inconclusive: 'bg-outline',
 };
 
 const LABEL: Record<RiskLevel, { id: string; en: string }> = {
@@ -28,6 +31,7 @@ const LABEL: Record<RiskLevel, { id: string; en: string }> = {
   Sariawan: { id: 'Diduga Sariawan', en: 'Diduga Sariawan' },
   KelainanMulut: { id: 'Diduga Kelainan Mulut', en: 'Diduga Kelainan Mulut' },
   KankerMulut: { id: 'Diduga Kanker Mulut', en: 'Diduga Kanker Mulut' },
+  Inconclusive: { id: 'Hasil Tidak Pasti', en: 'Inconclusive' },
 };
 
 /** Small referral-status chip used in tables / history rows. */
