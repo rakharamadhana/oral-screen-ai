@@ -18,7 +18,7 @@ export type RiskLevel = 'MulutNormal' | 'Sariawan' | 'KelainanMulut' | 'KankerMu
  * never downgraded to Normal, since low confidence often means an atypical
  * lesion or a poor photo.
  */
-export const MIN_CONFIDENCE = 0.9;
+export const MIN_CONFIDENCE = 0.7;
 
 /** Maps a raw model class name (from model_config.json) to an app-level RiskLevel. */
 const CLASS_NAME_TO_LEVEL: Record<string, RiskLevel> = {
