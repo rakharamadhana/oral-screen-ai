@@ -27,10 +27,10 @@ const DOT: Record<RiskLevel, string> = {
 };
 
 const LABEL: Record<RiskLevel, { id: string; en: string }> = {
-  MulutNormal: { id: 'Mulut Normal', en: 'Mulut Normal' },
-  Sariawan: { id: 'Diduga Sariawan', en: 'Diduga Sariawan' },
-  KelainanMulut: { id: 'Diduga Kelainan Mulut', en: 'Diduga Kelainan Mulut' },
-  KankerMulut: { id: 'Diduga Kanker Mulut', en: 'Diduga Kanker Mulut' },
+  MulutNormal: { id: 'Mukosa Mulut Normal', en: 'Normal Oral Mucosa' },
+  Sariawan: { id: 'Suspect Lesi Oral Non OPMD', en: 'Suspected Non-OPMD Oral Lesion' },
+  KelainanMulut: { id: 'Suspect OPMD', en: 'Suspected OPMD' },
+  KankerMulut: { id: 'Suspect Oral Cancer', en: 'Suspected Oral Cancer' },
   Inconclusive: { id: 'Hasil Tidak Pasti', en: 'Inconclusive' },
 };
 

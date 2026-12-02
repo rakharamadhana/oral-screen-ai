@@ -61,10 +61,10 @@ export interface RiskResult {
 const COPY: Record<RiskLevel, Omit<RiskResult, 'level' | 'probability'>> = {
   MulutNormal: {
     color: '#006b2d',
-    suspectCategory: 'SUSPECT MULUT NORMAL',
-    suspectCategoryEn: 'SUSPECT NORMAL MOUTH',
-    label: 'Mulut Normal',
-    labelEn: 'Normal',
+    suspectCategory: 'MUKOSA MULUT NORMAL',
+    suspectCategoryEn: 'NORMAL ORAL MUCOSA',
+    label: 'Mukosa Mulut Normal',
+    labelEn: 'Normal Oral Mucosa',
     advice:
       'Tidak ditemukan ciri kelainan pada citra Anda. Tetap lakukan pemeriksaan rutin, dan periksakan bila ada nyeri, pendarahan, atau luka yang tak sembuh dalam 2 minggu.',
     adviceEn:
@@ -72,31 +72,31 @@ const COPY: Record<RiskLevel, Omit<RiskResult, 'level' | 'probability'>> = {
   },
   Sariawan: {
     color: '#f9a825',
-    suspectCategory: 'SUSPECT SARIAWAN',
-    suspectCategoryEn: 'SUSPECT CANKER SORE',
-    label: 'Diduga Sariawan',
-    labelEn: 'Suspected Canker Sore',
+    suspectCategory: 'SUSPECT LESI ORAL NON OPMD',
+    suspectCategoryEn: 'SUSPECT NON-OPMD ORAL LESION',
+    label: 'Suspect Lesi Oral Non OPMD',
+    labelEn: 'Suspected Non-OPMD Oral Lesion',
     advice:
-      'Foto menunjukkan pola yang konsisten dengan sariawan (ulkus aftosa), umumnya jinak dan sembuh sendiri dalam 1-2 minggu. Periksakan ke dokter gigi bila tidak membaik atau sering kambuh.',
+      'Foto menunjukkan pola lesi oral yang bukan OPMD, misalnya sariawan (ulkus aftosa), umumnya jinak dan sembuh sendiri dalam 1-2 minggu. Periksakan ke dokter gigi bila tidak membaik atau sering kambuh.',
     adviceEn:
-      'The image shows a pattern consistent with a canker sore, usually benign and self-healing within 1-2 weeks. See a dentist if it does not improve or recurs often.',
+      'The image shows a pattern of an oral lesion that is not an OPMD, such as a canker sore, usually benign and self-healing within 1-2 weeks. See a dentist if it does not improve or recurs often.',
   },
   KelainanMulut: {
     color: '#ef6c00',
-    suspectCategory: 'SUSPECT KELAINAN MULUT',
-    suspectCategoryEn: 'SUSPECT ORAL ABNORMALITY',
-    label: 'Diduga Kelainan Mulut',
-    labelEn: 'Suspected Oral Abnormality',
+    suspectCategory: 'SUSPECT OPMD',
+    suspectCategoryEn: 'SUSPECT OPMD',
+    label: 'Suspect OPMD',
+    labelEn: 'Suspected OPMD',
     advice:
-      'Foto menunjukkan kelainan pada mukosa mulut yang sebaiknya diperiksa oleh dokter gigi. Hasil ini merupakan deteksi dini, bukan diagnosis akhir.',
+      'Foto menunjukkan pola yang menyerupai OPMD (Oral Potentially Malignant Disorders), yaitu kelainan mukosa mulut yang berpotensi menjadi ganas dan sebaiknya diperiksa oleh dokter gigi. Hasil ini merupakan deteksi dini, bukan diagnosis akhir.',
     adviceEn:
-      'The image shows an oral mucosal abnormality that should be examined by a dentist. This result is early detection, not a final diagnosis.',
+      'The image shows a pattern resembling an OPMD (Oral Potentially Malignant Disorder), an oral mucosal change with malignant potential that should be examined by a dentist. This result is early detection, not a final diagnosis.',
   },
   KankerMulut: {
     color: '#ba1a1a',
-    suspectCategory: 'SUSPECT KANKER MULUT',
+    suspectCategory: 'SUSPECT ORAL CANCER',
     suspectCategoryEn: 'SUSPECT ORAL CANCER',
-    label: 'Diduga Kanker Mulut',
+    label: 'Suspect Oral Cancer',
     labelEn: 'Suspected Oral Cancer',
     advice:
       'Foto menunjukkan gejala yang sebaiknya SEGERA diperiksa oleh dokter gigi spesialis penyakit mulut. Hasil ini merupakan deteksi dini, bukan diagnosis akhir.',

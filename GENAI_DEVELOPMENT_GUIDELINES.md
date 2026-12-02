@@ -34,7 +34,7 @@
 
 ### Rule C: Language & Terminology Standards
 - **Default Language:** Bahasa Indonesia (`id`).
-- All user-facing medical terminology must default to Bahasa Indonesia (`Mulut Normal`, `Diduga Sariawan`, `Diduga Kelainan Mulut`, `Diduga Kanker Mulut`).
+- All user-facing medical terminology must default to Bahasa Indonesia (`Mukosa Mulut Normal`, `Suspect Lesi Oral Non OPMD`, `Suspect OPMD`, `Suspect Oral Cancer`, per clinical review by Dr. Gita; the raw model class names above are unchanged).
 - Do **not** hardcode `variant="en"` on `RiskBadge` or other UI elements unless explicitly requested by the user.
 
 ### Rule D: Handling Unready / In-Development Features

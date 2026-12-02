@@ -22,10 +22,10 @@ const FILTERS: Array<{
   match: (r: ScanRecord) => boolean;
 }> = [
   { label: 'Semua', labelEn: 'Semua', match: () => true },
-  { label: 'Mulut Normal', labelEn: 'Mulut Normal', match: (r) => r.riskLevel === 'MulutNormal' },
-  { label: 'Sariawan', labelEn: 'Sariawan', match: (r) => r.riskLevel === 'Sariawan' },
-  { label: 'Kelainan Mulut', labelEn: 'Kelainan Mulut', match: (r) => r.riskLevel === 'KelainanMulut' },
-  { label: 'Kanker Mulut', labelEn: 'Kanker Mulut', match: (r) => r.riskLevel === 'KankerMulut' },
+  { label: 'Mukosa Mulut Normal', labelEn: 'Normal Oral Mucosa', match: (r) => r.riskLevel === 'MulutNormal' },
+  { label: 'Lesi Oral Non OPMD', labelEn: 'Non-OPMD Oral Lesion', match: (r) => r.riskLevel === 'Sariawan' },
+  { label: 'Suspect OPMD', labelEn: 'Suspected OPMD', match: (r) => r.riskLevel === 'KelainanMulut' },
+  { label: 'Suspect Oral Cancer', labelEn: 'Suspected Oral Cancer', match: (r) => r.riskLevel === 'KankerMulut' },
   { label: 'Tidak Pasti', labelEn: 'Inconclusive', match: (r) => r.riskLevel === 'Inconclusive' },
 ];
 
@@ -45,10 +45,10 @@ const SHORT_NOTE: Record<RiskLevel, [string, string]> = {
 };
 
 const RISK_TITLE: Record<RiskLevel, [string, string]> = {
-  MulutNormal: ['Mulut Normal', 'Mulut Normal'],
-  Sariawan: ['Diduga Sariawan', 'Diduga Sariawan'],
-  KelainanMulut: ['Diduga Kelainan Mulut', 'Diduga Kelainan Mulut'],
-  KankerMulut: ['Diduga Kanker Mulut', 'Diduga Kanker Mulut'],
+  MulutNormal: ['Mukosa Mulut Normal', 'Normal Oral Mucosa'],
+  Sariawan: ['Suspect Lesi Oral Non OPMD', 'Suspected Non-OPMD Oral Lesion'],
+  KelainanMulut: ['Suspect OPMD', 'Suspected OPMD'],
+  KankerMulut: ['Suspect Oral Cancer', 'Suspected Oral Cancer'],
   Inconclusive: ['Hasil Tidak Pasti', 'Inconclusive'],
 };
 
@@ -105,10 +105,10 @@ export function Riwayat() {
       {/* Summary tiles */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-md">
         <SummaryTile icon={BarChart3} label="TOTAL SCANS" value={totals.total} color="#4648d4" />
-        <SummaryTile icon={CheckCircle2} label="MULUT NORMAL" value={totals.normal} color="#006b2d" accent />
-        <SummaryTile icon={AlertCircle} label="SARIAWAN" value={totals.sariawan} color="#f9a825" accent />
-        <SummaryTile icon={AlertTriangle} label="KELAINAN MULUT" value={totals.kelainan} color="#ef6c00" accent />
-        <SummaryTile icon={ShieldAlert} label="KANKER MULUT" value={totals.kanker} color="#ba1a1a" accent />
+        <SummaryTile icon={CheckCircle2} label="MUKOSA MULUT NORMAL" value={totals.normal} color="#006b2d" accent />
+        <SummaryTile icon={AlertCircle} label="LESI ORAL NON OPMD" value={totals.sariawan} color="#f9a825" accent />
+        <SummaryTile icon={AlertTriangle} label="SUSPECT OPMD" value={totals.kelainan} color="#ef6c00" accent />
+        <SummaryTile icon={ShieldAlert} label="SUSPECT ORAL CANCER" value={totals.kanker} color="#ba1a1a" accent />
       </div>
 
       {/* Mobile filter chips */}
